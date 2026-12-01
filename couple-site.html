@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Криста &amp; Дима — наш мир</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <!-- Библиотека глобуса: основной CDN + запасной -->
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2/dist/globe.gl.min.js"></script>
+  <script>window.Globe || document.write('<script src="https://unpkg.com/globe.gl@2/dist/globe.gl.min.js"><\/script>')</script>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <button id="logoutBtn" class="logout-btn hidden" type="button">Выйти</button>
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Сменить тему">🌙</button>
+
+  <header class="hero">
+    <div class="eyebrow">OUR LITTLE UNIVERSE</div>
+    <h1>Криста <span>&amp;</span> Дима</h1>
+    <p class="quote">«Весь мир — это просто фон для наших любимых моментов.»</p>
+    <a href="#globeSection" class="scroll-hint">НАШ МИР <span>↓</span></a>
+  </header>
+
+  <main>
+    <!-- Интерактивный глобус -->
+    <section class="globe-section" id="globeSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MEMORIES AROUND THE WORLD</p>
+          <h2>Мир наших воспоминаний</h2>
+          <p class="help">Крутите глобус. Розовые точки — места, где мы были. Нажмите на точку или на страну.</p>
+        </div>
+        <button id="newPlaceBtn" class="add-btn" type="button">＋ Добавить фото</button>
+      </div>
+
+      <div id="countryChips" class="chips"></div>
+
+      <div class="globe-wrap">
+        <div id="globeViz"></div>
+        <div class="globe-caption"><span class="dot"></span><span id="placesCount">Наши места</span></div>
+        <div id="globeHint" class="globe-hint hidden"></div>
+      </div>
+    </section>
+
+    <!-- Панель страны -->
+    <section id="countryPanel" class="panel hidden">
+      <div class="panel-top">
+        <div>
+          <p class="eyebrow">OUR MEMORIES</p>
+          <h2 id="countryTitle">Страна</h2>
+        </div>
+        <button id="closeCountry" class="close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div id="cityList" class="city-list"></div>
+      <button id="addToCountryBtn" class="add-btn" type="button">＋ Добавить город и фото в эту страну</button>
+    </section>
+
+    <!-- Панель города -->
+    <section id="cityPanel" class="panel hidden">
+      <div class="panel-top">
+        <div>
+          <p class="eyebrow">PHOTO ALBUM</p>
+          <h2 id="cityTitle">Город</h2>
+        </div>
+        <button id="closeCity" class="close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div id="photoGrid" class="photo-grid"></div>
+      <div class="panel-actions">
+        <button id="addToCityBtn" class="add-btn" type="button">＋ Добавить фото в этот город</button>
+        <button id="deletePlaceBtn" class="ghost-btn" type="button">Удалить это место</button>
+      </div>
+    </section>
+
+    <!-- Счётчик отношений -->
+    <section class="love-counter" id="loveCounter">
+      <div class="counter-heart">♥</div>
+      <p class="eyebrow">EVERY DAY WITH YOU</p>
+      <h2>Мы вместе уже</h2>
+      <div class="counter-grid">
+        <div class="counter-unit"><strong id="years">0</strong><span id="yearsLabel">лет</span></div>
+        <div class="counter-unit"><strong id="months">0</strong><span id="monthsLabel">месяцев</span></div>
+        <div class="counter-unit"><strong id="days">0</strong><span id="daysLabel">дней</span></div>
+      </div>
+      <p class="counter-caption" id="counterCaption">Укажите дату начала нашей истории, чтобы запустить отсчёт.</p>
+      <div class="counter-date">
+        <label for="startDate">Наш день:</label>
+        <input id="startDate" type="date">
+        <button id="saveDate" class="add-btn" type="button">Сохранить</button>
+      </div>
+    </section>
+
+    <section class="note"><span>♡</span> Каждая точка — маленькая история, которую мы прожили вместе.</section>
+  </main>
+
+  <footer>Сделано с любовью для Кристы и Димы <span>♥</span></footer>
+
+  <!-- Вход для двоих -->
+  <div id="authGate" class="modal hidden">
+    <div class="modal-box">
+      <p class="eyebrow">ONLY FOR TWO</p>
+      <h2>Криста &amp; Дима</h2>
+      <form id="authForm" class="place-form">
+        <label>Почта <input id="authEmail" type="email" autocomplete="username" required></label>
+        <label>Пароль <input id="authPassword" type="password" autocomplete="current-password" required></label>
+        <p id="authError" class="help"></p>
+        <button id="authBtn" class="add-btn" type="submit">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Окно добавления места и фото -->
+  <div id="addModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="panel-top">
+        <div>
+          <p class="eyebrow">NEW MEMORY</p>
+          <h2 id="modalTitle">Добавить место и фото</h2>
+        </div>
+        <button id="closeModal" class="close" type="button" aria-label="Закрыть">×</button>
+      </div>
+
+      <form id="addForm" class="place-form" autocomplete="off">
+        <label>Страна
+          <input id="inputCountry" list="countryOptions" type="text" placeholder="Например: Италия" required>
+        </label>
+        <label>Город
+          <input id="inputCity" list="cityOptions" type="text" placeholder="Например: Рим" required>
+        </label>
+        <label id="coordsLabel" class="hidden">Координаты (широта, долгота) — если город не нашёлся
+          <input id="inputCoords" type="text" placeholder="Например: 41.9028, 12.4964">
+        </label>
+        <label>Фотографии
+          <input id="inputFiles" type="file" accept="image/*" multiple>
+        </label>
+        <datalist id="countryOptions"></datalist>
+        <datalist id="cityOptions"></datalist>
+        <p id="formStatus" class="help"></p>
+        <button id="submitBtn" class="add-btn" type="submit">Сохранить на глобусе</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Просмотр фото -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="closeLightbox" class="close lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <button id="prevPhoto" class="nav-btn prev" type="button" aria-label="Назад">‹</button>
+    <img id="lightboxImg" src="" alt="Фото">
+    <button id="nextPhoto" class="nav-btn next" type="button" aria-label="Вперёд">›</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
